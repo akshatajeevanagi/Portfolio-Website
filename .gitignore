@@ -1,0 +1,57 @@
+# Portfolio website: anything not needed to build and serve the site stays out of the repository.
+# Vercel runs `npm ci` and `npm run build` itself (see vercel.json), so installed packages and build
+# output are never committed. Keep package-lock.json: Vercel's `npm ci` needs it.
+# Keep public/ and src/data/*.json: the certificate previews and research slides are generated
+# locally (npm run previews / research-images) and Vercel only serves them.
+
+# --- Installed packages and build output -----------------------------------------
+node_modules/
+/dist/
+/dist-ssr/
+*.tsbuildinfo
+
+# --- Deployment, environment and secrets (the site needs none) -------------------
+.vercel/
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Local notes and tool folders -------------------------------------------------
+# Root-level Markdown is local working notes (e.g. context.md), except the public README.
+/*.md
+!/README.md
+# Hidden folders at the root are editor, cache and tool folders, never part of the site.
+/.*/
+!/.github/
+
+# --- Caches, logs and test output -------------------------------------------------
+.cache/
+.eslintcache
+coverage/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Operating systems and editors ------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.suo
+*.sw?
+*.ntvs*
+*.njsproj
+*.sln
+
+# --- Temporary files ---------------------------------------------------------------
+*.tmp
+*.bak
+~$*

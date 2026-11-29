@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M8 4h40c6.6 0 12 5.4 12 12v36c0 4.4-3.6 8-8 8H16C9.4 60 4 54.6 4 48V8c0-2.2 1.8-4 4-4Z" fill="#2f5d46"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#fff">AJ</text>
+  <path d="M52 8c-3.2 1.6-4.8 4.6-4.2 7.6 2.9.3 5.4-1.7 6-4.8l-.8-1.4-1 .6Z" fill="#f5b4c4"/>
+</svg>

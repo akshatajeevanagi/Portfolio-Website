@@ -1,0 +1,270 @@
+@import '../shared/glass-pill.css';
+
+/* At least one screen tall (640 px minimum), and taller when its content needs it, so on short screens the
+   facts and "Explore research" are never clipped or stacked on each other. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: max(640px, 100svh);
+  overflow: hidden;
+  color: #fff;
+  background: #bdd6e8;
+  perspective: 1400px;
+}
+
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 50% 18%, rgb(196 222 246 / 0.75) 0%, transparent 70%),
+    radial-gradient(60% 50% at 50% 110%, rgb(160 200 160 / 0.5) 0%, transparent 60%),
+    linear-gradient(180deg, var(--sky) 0%, var(--sage) 62%, var(--rose) 100%);
+}
+
+/* Looping spring meadow. Its poster is the first frame, so poster → playback is seamless;
+   the gradient above shows only until the poster arrives. */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft sky-blue shade behind the text so white type holds up over passing clouds. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 34% at 50% 36%, rgb(22 62 112 / 0.3) 0%, rgb(22 62 112 / 0.12) 55%, transparent 80%),
+    radial-gradient(46% 18% at 50% 64%, rgb(22 62 112 / 0.18) 0%, transparent 80%),
+    linear-gradient(180deg, rgb(22 62 112 / 0.22) 0%, transparent 16%);
+}
+
+.hero__petals,
+.hero__wind {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__petal,
+.hero__gust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.hero__petal {
+  filter: blur(0.4px) drop-shadow(0 4px 8px rgb(0 0 0 / 0.08));
+}
+
+.hero__gust {
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.1));
+}
+
+.hero__content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 110px 20px 0;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.95);
+}
+
+.hero__title {
+  margin-top: 26px;
+  max-width: 100%;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 12.5vw, 150px);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  /* A tight edge shadow keeps the letters crisp; the wider ones add depth over the sky. */
+  text-shadow:
+    0 1px 0 rgb(12 34 56 / 0.18),
+    0 2px 4px rgb(12 34 56 / 0.24),
+    0 8px 24px rgb(12 34 56 / 0.3),
+    0 18px 60px rgb(12 34 56 / 0.22);
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__title [data-letter],
+.hero__title [data-letter-inner] {
+  display: inline-block;
+}
+
+/* Highlighted like the name: a touch bolder, with the same layered ink-blue shadow (scaled to body text). */
+.hero__summary {
+  max-width: 620px;
+  margin-top: 26px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #fff;
+  text-shadow:
+    0 1px 0 rgb(12 34 56 / 0.22),
+    0 1px 3px rgb(12 34 56 / 0.42),
+    0 2px 14px rgb(12 34 56 / 0.45);
+}
+
+.hero__pill-wrap {
+  width: 100%;
+  max-width: 540px;
+  margin-top: 32px;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 22px;
+  /* Highlighted on a frosted pill shaped like the eyebrow pill above, tinted ink-blue so the white text holds up
+     over the bright meadow, with the name's shadow on the letters. */
+  padding: 8px 18px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 999px;
+  background: rgb(12 34 56 / 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 6px 20px rgb(12 34 56 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow:
+    0 1px 0 rgb(12 34 56 / 0.24),
+    0 1px 3px rgb(12 34 56 / 0.42);
+}
+
+.hero__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero__meta svg {
+  filter: drop-shadow(0 1px 2px rgb(12 34 56 / 0.45));
+}
+
+.hero__dot {
+  color: rgb(255 255 255 / 0.5);
+}
+
+.hero__scroll {
+  flex: none;
+  margin-top: auto;
+  margin-bottom: 28px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  /* The 22 px on top is the least space it keeps below the facts when the column is full. */
+  padding: 22px 12px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__scroll svg {
+  animation: hero-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Blends the sky into the paper colour of the next section. */
+.hero__fade {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 9;
+  height: 140px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--paper));
+}
+
+@media (max-width: 767px) {
+  .hero__content {
+    padding-top: 96px;
+  }
+
+  .hero__eyebrow-prefix {
+    display: none;
+  }
+
+  .hero__meta .hero__dot {
+    display: none;
+  }
+
+  /* Phones: the four facts wrap two to a line (not one per line), so they stay clear of "Explore research";
+     the pill becomes a rounded panel around the two lines. */
+  .hero__meta {
+    gap: 6px 14px;
+    max-width: 360px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 10px 16px;
+    border-radius: 18px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 768px) {
+  .hero__content {
+    padding-top: 84px;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 10vw, 118px);
+  }
+}
+
+/* Short phones (360 × 640 and similar): a little less space above, so the facts clear "Explore research". */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero__content {
+    padding-top: 84px;
+  }
+
+  .hero__meta {
+    margin-top: 14px;
+  }
+}

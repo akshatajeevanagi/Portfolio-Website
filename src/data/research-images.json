@@ -1,0 +1,86 @@
+{
+  "pipeline": {
+    "width": 2000,
+    "height": 776
+  },
+  "flow": {
+    "width": 2000,
+    "height": 1920
+  },
+  "reference": {
+    "width": 2000,
+    "height": 903
+  },
+  "primary": {
+    "width": 2000,
+    "height": 776
+  },
+  "operating": {
+    "width": 2000,
+    "height": 1299
+  },
+  "subgroups": {
+    "width": 2000,
+    "height": 1016
+  },
+  "shap": {
+    "width": 2000,
+    "height": 1101
+  },
+  "examples": {
+    "width": 2000,
+    "height": 2230
+  },
+  "caught-noise": {
+    "width": 1626,
+    "height": 2400
+  },
+  "caught-bad-quality": {
+    "width": 1626,
+    "height": 2400
+  },
+  "passed-good": {
+    "width": 1626,
+    "height": 2400
+  },
+  "ppg-helped": {
+    "width": 1626,
+    "height": 2400
+  },
+  "ppg-hurt": {
+    "width": 1626,
+    "height": 2400
+  },
+  "missed": {
+    "width": 1626,
+    "height": 2400
+  },
+  "false-alarms": {
+    "width": 1626,
+    "height": 2400
+  },
+  "timeline": {
+    "width": 1727,
+    "height": 717
+  },
+  "agreement": {
+    "width": 2000,
+    "height": 819
+  },
+  "calibration": {
+    "width": 2000,
+    "height": 790
+  },
+  "per-patient": {
+    "width": 2000,
+    "height": 790
+  },
+  "development": {
+    "width": 2000,
+    "height": 790
+  },
+  "features": {
+    "width": 2000,
+    "height": 2310
+  }
+}

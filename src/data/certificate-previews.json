@@ -1,0 +1,62 @@
+{
+  "actacc-webinar-cpd": {
+    "width": 1785,
+    "height": 2526,
+    "file": "actacc-webinar-cpd.pdf",
+    "kind": "pdf"
+  },
+  "asa-epidemiology-fundamentals-of-patient-safety": {
+    "width": 1800,
+    "height": 1240,
+    "file": "asa-epidemiology-fundamentals-of-patient-safety.pdf",
+    "kind": "pdf"
+  },
+  "eactaic-sustainability-cardiothoracic-vascular-care": {
+    "width": 1800,
+    "height": 1272,
+    "file": "eactaic-sustainability-cardiothoracic-vascular-care.pdf",
+    "kind": "pdf"
+  },
+  "esaic-perioperative-care-ageing-population": {
+    "width": 1564,
+    "height": 2313,
+    "file": "esaic-perioperative-care-ageing-population.pdf",
+    "kind": "pdf"
+  },
+  "nbems-ai-in-healthcare": {
+    "width": 1800,
+    "height": 1272,
+    "file": "nbems-ai-in-healthcare.pdf",
+    "kind": "pdf"
+  },
+  "nimhans-ceat-2026": {
+    "width": 1279,
+    "height": 2000,
+    "file": "nimhans-ceat-2026.jpg",
+    "kind": "photo"
+  },
+  "star-research-writing-workshop": {
+    "width": 1620,
+    "height": 1215,
+    "file": "star-research-writing-workshop.pdf",
+    "kind": "pdf"
+  },
+  "surghub-local-anaesthetic-systemic-toxicity": {
+    "width": 1800,
+    "height": 1240,
+    "file": "surghub-local-anaesthetic-systemic-toxicity.pdf",
+    "kind": "pdf"
+  },
+  "wfsa-propofol-infusion-syndrome-atotw-435": {
+    "width": 1532,
+    "height": 1521,
+    "file": "wfsa-propofol-infusion-syndrome-atotw-435.pdf",
+    "kind": "pdf"
+  },
+  "who-basic-emergency-care": {
+    "width": 1800,
+    "height": 1223,
+    "file": "who-basic-emergency-care.pdf",
+    "kind": "pdf"
+  }
+}

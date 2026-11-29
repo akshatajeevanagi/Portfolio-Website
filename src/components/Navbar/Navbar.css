@@ -1,0 +1,124 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  color: #fff;
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    box-shadow 0.4s,
+    backdrop-filter 0.4s;
+}
+
+.nav--solid {
+  color: var(--ink);
+  background: rgb(244 239 230 / 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.nav__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px 12px 4px 10px;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgb(47 93 70 / 0.3);
+}
+
+.nav__name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.12);
+}
+
+.nav--solid .nav__name {
+  text-shadow: none;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  font-size: 14px;
+}
+
+.nav__links a {
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+/* Taller tap area for thumbs (≥ 44px), without moving anything: padding out, margin back in. */
+.nav__links a:not(.nav__cta) {
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+.nav__links a:hover {
+  opacity: 1;
+}
+
+.nav__cta {
+  position: relative;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+/* The pill is 34 px tall on phones; this invisible margin makes its tap area ≥ 44 px without changing its look. */
+.nav__cta::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+@media (max-width: 640px) {
+  .nav__name {
+    display: none;
+  }
+
+  .nav__links {
+    font-size: 13px;
+  }
+
+  .nav__cta {
+    padding: 6px 12px;
+  }
+}
+
+/* The narrowest phones (320 px): the mark and all four links fit without widening the page. */
+@media (max-width: 359px) {
+  .nav {
+    padding: 0 12px;
+  }
+
+  .nav__links {
+    gap: 9px;
+    font-size: 12.5px;
+  }
+
+  .nav__cta {
+    padding: 6px 10px;
+  }
+}

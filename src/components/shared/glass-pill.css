@@ -1,0 +1,215 @@
+/* Frosted-glass pill used in the hero (copy email) and contact (send message). */
+.glass-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04));
+  backdrop-filter: blur(28px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    0 8px 24px rgb(0 0 0 / 0.12),
+    0 22px 60px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+  color: #fff;
+  transition:
+    border-color 0.7s,
+    box-shadow 0.7s,
+    background 0.7s;
+}
+
+.glass-pill:focus-within {
+  border-color: rgb(255 255 255 / 0.68);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 4px rgb(255 255 255 / 0.12),
+    0 12px 30px rgb(0 0 0 / 0.14),
+    0 26px 70px rgb(0 0 0 / 0.12);
+}
+
+.glass-pill[data-state='success'] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 0 4px rgb(255 188 209 / 0.24),
+    0 22px 60px rgb(0 0 0 / 0.1);
+}
+
+.glass-pill__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, transparent 38% 70%, rgb(255 255 255 / 0.12) 100%);
+}
+
+.glass-pill__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px 100px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgb(255 255 255 / 0.3), transparent 70%);
+  transition: opacity 0.5s;
+}
+
+.glass-pill[data-sheen='on'] .glass-pill__sheen {
+  opacity: 1;
+}
+
+.glass-pill__icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.glass-pill__text {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.5s;
+}
+
+/* 16px minimum on the input: iPhones zoom the whole page in when a smaller input is tapped. */
+input.glass-pill__text {
+  font-size: 16px;
+}
+
+.glass-pill__text::placeholder {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.glass-pill:not([data-state='idle']) .glass-pill__text {
+  opacity: 0;
+}
+
+.glass-pill__success {
+  position: absolute;
+  left: 52px;
+  right: 72px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.5s;
+}
+
+.glass-pill[data-state='success'] .glass-pill__success {
+  opacity: 1;
+}
+
+.glass-pill__button {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(180deg, var(--blush-soft) 0%, var(--blush) 100%);
+  box-shadow:
+    0 8px 22px rgb(232 132 158 / 0.42),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
+  transition:
+    transform 0.3s var(--ease-out),
+    filter 0.3s;
+}
+
+.glass-pill__button:hover {
+  transform: scale(1.03);
+}
+
+.glass-pill__button:active {
+  transform: scale(0.97);
+}
+
+.glass-pill__button:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.glass-pill__slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.glass-pill[data-state='idle'] .glass-pill__slot--idle,
+.glass-pill[data-state='loading'] .glass-pill__slot--loading,
+.glass-pill[data-state='success'] .glass-pill__slot--success {
+  opacity: 1;
+}
+
+.glass-pill__label {
+  display: none;
+}
+
+.glass-pill__check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.52s cubic-bezier(0.65, 0, 0.35, 1) 0.06s;
+}
+
+.glass-pill[data-state='success'] .glass-pill__check path {
+  stroke-dashoffset: 0;
+}
+
+.glass-pill[data-state='loading'] .glass-pill__spinner {
+  animation: glass-pill-spin 0.9s linear infinite;
+}
+
+@keyframes glass-pill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .glass-pill__button {
+    width: auto;
+    min-width: 168px;
+    padding: 0 22px;
+  }
+
+  .glass-pill__label {
+    display: inline;
+  }
+
+  .glass-pill__success {
+    right: 190px;
+  }
+}

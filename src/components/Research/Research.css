@@ -1,0 +1,885 @@
+/* Research project: sits between the hero (which fades into --paper) and the certificates wall,
+   whose top edge measures #f1ece3 on average, so the section ends on exactly that tone. */
+.research {
+  position: relative;
+  padding: clamp(72px, 10vw, 128px) 20px clamp(80px, 11vw, 136px);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 72%, #f1ece3 100%);
+}
+
+/* Section sub-headings are bold and in ink, so they read as headings rather than captions. */
+.research__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.research__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ---------- Intro ---------- */
+
+.research__intro {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.research__copy .section-title {
+  margin-top: 14px;
+  max-width: 11em;
+}
+
+/* The italic half always takes its own line, as on the other section titles. */
+.research__copy .section-title em {
+  display: block;
+}
+
+/* "PeriopSignal AI · B.Sc. research project · Akshata S Jeevanagi", highlighted as three small pills: the
+   project name filled green, the other two tinted. Pills wrap between each other, never mid-pill. */
+.research__kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.research__kind span:not([aria-hidden]) {
+  padding: 5px 11px;
+  border: 1px solid rgb(47 93 70 / 0.2);
+  border-radius: 999px;
+  background: rgb(47 93 70 / 0.08);
+  white-space: nowrap;
+}
+
+.research__kind span:first-child {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* The separating dots are decorative (aria-hidden) and are not drawn between pills. */
+.research__kind span[aria-hidden] {
+  display: none;
+}
+
+/* Phones: slightly tighter, so the project name and "B.Sc. research project" share the first row. */
+@media (max-width: 479px) {
+  .research__kind {
+    gap: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .research__kind span:not([aria-hidden]) {
+    padding: 5px 10px;
+  }
+}
+
+.research__summary {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.research__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 24px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research__facts li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.research__fact-value {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--brand);
+}
+
+.research__fact-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.research__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* "Research paper · Coming soon": looks like a ghost button but is plainly not clickable yet. */
+.research__soon {
+  cursor: default;
+  color: var(--muted);
+  border-style: dashed;
+  background: transparent;
+  /* On the narrowest phones the tag drops under the label instead of the label breaking. */
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.research__soon-text {
+  white-space: nowrap;
+}
+
+.research__soon:hover,
+.research__soon:active {
+  transform: none;
+  background: transparent;
+}
+
+.research__soon-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgb(236 138 163 / 0.16);
+  color: #b4566f;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* "Code & results · Restricted access": a real button (it opens the repository screenshot), so it keeps the solid
+   ghost-button border. The small eye at the end marks it as a preview. */
+.research__repo-btn {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.research__eye {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: -8px;
+  border-radius: 50%;
+  background: rgb(47 93 70 / 0.1);
+  color: var(--brand);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.research__repo-btn:hover .research__eye,
+.research__repo-btn:focus-visible .research__eye {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* "Restricted access": the site's green instead of pink, so it reads as a state, not a date. */
+.research__soon-tag--locked {
+  background: rgb(47 93 70 / 0.1);
+  color: var(--brand);
+}
+
+/* Cover figure */
+.research__cover {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fcfaf5;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 18px 50px rgb(31 42 36 / 0.1);
+  text-align: left;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.research__cover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 26px 60px rgb(31 42 36 / 0.14);
+}
+
+.research__cover-frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.research__cover-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.research__cover-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 6px 4px;
+}
+
+.research__cover-caption > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.research__cover-caption strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.research__cover-caption span span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.research__cover-caption svg {
+  flex-shrink: 0;
+  color: var(--brand);
+}
+
+/* ---------- How it was done ---------- */
+
+.research__block {
+  margin-top: clamp(48px, 7vw, 76px);
+}
+
+.research__block + .research__block {
+  margin-top: clamp(36px, 5vw, 52px);
+}
+
+.research__steps {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research__step {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fcfaf5;
+}
+
+.research__step-num {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--blush);
+}
+
+.research__step h3 {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.research__step p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Results ---------- */
+
+.research__results {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.research__label + .research__results {
+  margin-top: 14px;
+}
+
+.research__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research__stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.55);
+}
+
+.research__stat-value {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--brand-deep);
+}
+
+.research__stat-label {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.research__verdict {
+  margin: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 4px 18px 18px 4px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.research__verdict-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.research__verdict p + p {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* ---------- Figures ---------- */
+
+.research__gallery {
+  margin-top: clamp(48px, 7vw, 76px);
+}
+
+.research__gallery-head h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+}
+
+.research__gallery-head p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.research__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research__thumb {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fcfaf5;
+  text-align: left;
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    border-color 0.3s;
+}
+
+.research__thumb:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 34px rgb(31 42 36 / 0.1);
+}
+
+.research__thumb-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.research__thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.research__thumb-title {
+  padding: 10px 4px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Upcoming project (compact) ---------- */
+
+.research__next {
+  margin-top: clamp(40px, 6vw, 60px);
+  padding: 22px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.4);
+}
+
+.research__next-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.research__next h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.research__next h3 span {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.research__next-text {
+  max-width: 62em;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.research__next .research__tags {
+  margin-top: 14px;
+}
+
+/* ---------- Footnote ---------- */
+
+.research__foot {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(36px, 5vw, 52px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.research__full-title {
+  max-width: 62em;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.research__byline {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.research__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.research__tags span {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.research__status {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Slide viewer ---------- */
+
+.rviewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgb(17 22 19 / 0.97);
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.rviewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+}
+
+.rviewer__count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rviewer__group {
+  padding: 2px 10px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rviewer__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.rviewer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.rviewer__btn:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.rviewer__btn--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.rviewer__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0 14px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.rviewer__figure {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.rviewer__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+.rviewer__nav {
+  align-self: center;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.rviewer__nav:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.rviewer__caption {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 14px 20px 20px;
+  text-align: center;
+}
+
+.rviewer__title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+
+.rviewer__text {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.rviewer__progress {
+  height: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.rviewer__progress span {
+  display: block;
+  height: 100%;
+  background: var(--blush);
+  transition: width 0.35s var(--ease-out);
+}
+
+/* ---------- Repository screenshot pop-up (built on the slide viewer above) ---------- */
+/* It uses the slide viewer's bar, stage, figure and caption, so it lines up the same way on every screen. */
+
+.rrepo__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* The screenshot is dark like the backdrop: a hairline keeps its edge visible. */
+.rrepo__img {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+/* Caption: the project name large, the line, then the repository link as a full-size tap target. */
+.rrepo__caption {
+  padding-top: 18px;
+  padding-bottom: 24px;
+}
+
+.rrepo__title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.rrepo__caption .rviewer__text {
+  margin-top: 8px;
+}
+
+.rviewer__btn.rrepo__link {
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  margin-top: 14px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rrepo__link span {
+  overflow-wrap: anywhere;
+}
+
+/* Phones held sideways: a compact caption leaves the screenshot as much height as the slide viewer gives a figure. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .rrepo__caption {
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+
+  .rrepo__title {
+    font-size: 24px;
+  }
+
+  .rviewer__btn.rrepo__link {
+    margin-top: 8px;
+  }
+}
+
+/* Tablets and phones: full 44 px tap targets for the viewer buttons (close, full size). */
+@media (max-width: 1023px) {
+  .rviewer__btn {
+    height: 44px;
+  }
+
+  .rviewer__btn--icon {
+    width: 44px;
+  }
+}
+
+/* The narrowest phones (320 px): the repository name still fits on one line. */
+@media (max-width: 359px) {
+  .rrepo__caption {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .rrepo .rviewer__btn.rrepo__link {
+    gap: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* The link stays on .rviewer__btn's look, but the phone rule that hides button labels must not hide its text. */
+@media (max-width: 639px) {
+  .rviewer__btn.rrepo__link {
+    width: auto;
+    height: auto;
+    padding: 8px 18px;
+  }
+
+  .rviewer__btn.rrepo__link span {
+    display: inline;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 640px) {
+  .research__facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .research__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 8 figures: 4 per row from tablet width up, so the rows are always full. */
+  .research__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .research__intro {
+    grid-template-columns: 1fr 1.08fr;
+    gap: 64px;
+  }
+
+  .research__steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .research__results {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+
+  .research__verdict {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Phones: the three actions stack as equal, full-width buttons (comfortable tap targets). */
+@media (max-width: 479px) {
+  .research__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .research__ctas > * {
+    justify-content: center;
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 639px) {
+  .rviewer__stage {
+    position: relative;
+    padding: 0 8px;
+  }
+
+  /* On phones the arrows float over the figure's edges, so the figure keeps the full width. */
+  .rviewer__nav {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    background: rgb(17 22 19 / 0.55);
+    transform: translateY(-50%);
+  }
+
+  .rviewer__nav--prev {
+    left: 10px;
+  }
+
+  .rviewer__nav--next {
+    right: 10px;
+  }
+
+  .rviewer__btn span {
+    display: none;
+  }
+
+  /* Full 44 px tap targets on phones (close, full size). */
+  .rviewer__btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .rviewer__text {
+    font-size: 12.5px;
+  }
+}

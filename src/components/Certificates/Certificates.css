@@ -1,0 +1,1413 @@
+/* The section is one screen tall plus the distance the gallery stays pinned for (PIN_SCREENS in layout.ts). */
+.certs {
+  position: relative;
+  width: 100%;
+  height: calc((1 + var(--pin-screens)) * 100vh);
+  height: calc((1 + var(--pin-screens)) * 100svh);
+  background: #efe9df;
+}
+
+/* The visible gallery. CSS sticky keeps it on screen while the section scrolls past.
+   svh = the height with the phone's browser toolbar showing, so the bottom bar is never hidden under it. */
+.certs__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Cold-pressed paper wall: an embossed texture (SVG lighting, rasterised once) under soft daylight. */
+.certs__wall {
+  position: absolute;
+  inset: 0;
+  background-color: #ece7df;
+  background-image:
+    radial-gradient(75% 60% at 50% 40%, rgb(255 253 248 / 0.75) 0%, transparent 70%),
+    radial-gradient(55% 70% at 0% 0%, rgb(255 250 238 / 0.55), transparent 70%),
+    radial-gradient(120% 80% at 50% 120%, rgb(110 88 56 / 0.14), transparent 60%),
+    linear-gradient(rgb(238 233 225 / 0.5), rgb(238 233 225 / 0.5)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11' numOctaves='3' seed='7' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23f4efe7' surfaceScale='1.1' diffuseConstant='1.02'%3E%3CfeDistantLight azimuth='225' elevation='66'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    320px 320px;
+}
+
+/* Diagonal window light drifting very slowly across the wall. */
+.certs__paper {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  opacity: 0.6;
+  background:
+    linear-gradient(118deg, transparent 18%, rgb(255 251 240 / 0.55) 26%, transparent 34%),
+    linear-gradient(118deg, transparent 38%, rgb(255 251 240 / 0.4) 44%, transparent 50%);
+  filter: blur(18px);
+  animation: certs-light 26s ease-in-out infinite alternate;
+}
+
+@keyframes certs-light {
+  from {
+    transform: translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+/* ---------- Heading and text around the fan ---------- */
+
+.certs__heading,
+.certs__sub {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 12;
+  padding: 0 20px;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.certs__eyebrow {
+  margin-bottom: 14px;
+}
+
+.certs__heading h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #15130f;
+}
+
+.certs__line {
+  display: block;
+}
+
+.certs__line--italic {
+  font-style: italic;
+  color: var(--brand);
+}
+
+.certs__lead {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.certs__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.certs__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.certs__meta span[aria-hidden] {
+  opacity: 0.4;
+}
+
+/* ---------- Cards ---------- */
+
+.cert-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 228px;
+  aspect-ratio: 3 / 4;
+  opacity: 0;
+  cursor: pointer;
+  outline: none;
+  will-change: transform, opacity;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Moving cards are cached as GPU layers, as in the reference. The opened card drops the
+   hint once it has settled (data-crisp), so the browser redraws it sharp at full size. */
+.cert-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cert-card__inner[data-crisp='true'] {
+  will-change: auto;
+}
+
+.cert-card:focus-visible .card-art {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- Card artwork (also used in the "on display" frame); container-relative units ---------- */
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 7cqi;
+  background: var(--accent);
+  box-shadow:
+    0 0.4cqi 0.8cqi rgb(31 24 14 / 0.14),
+    0 3cqi 8cqi rgb(31 24 14 / 0.2),
+    0 9cqi 20cqi -6cqi rgb(31 24 14 / 0.22);
+}
+
+.card-art__backdrop {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  user-select: none;
+}
+
+.card-art__tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #000 22%) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 34%, color-mix(in srgb, var(--accent) 40%, transparent) 70%, color-mix(in srgb, var(--accent) 80%, #000 20%) 100%);
+}
+
+/* Painted cover for certificates without a document */
+.card-art__paint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 70% at 85% 105%, color-mix(in srgb, var(--accent) 55%, #000) 0%, transparent 60%),
+    radial-gradient(90% 60% at 15% 30%, color-mix(in srgb, var(--accent) 70%, #fff) 0%, transparent 65%),
+    linear-gradient(165deg, color-mix(in srgb, var(--accent) 92%, #fff), color-mix(in srgb, var(--accent) 78%, #000));
+}
+
+.card-art__paint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background: repeating-radial-gradient(circle at 50% 62%, #fff 0 0.35cqi, transparent 0.35cqi 7cqi);
+}
+
+/* Title band: top of the card, readable at any size */
+.card-art__head {
+  position: absolute;
+  top: 8cqi;
+  left: 8cqi;
+  right: 8cqi;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqi;
+  color: #fff;
+}
+
+.card-art__cat {
+  font-size: max(8px, 4.1cqi);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.card-art__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-family: var(--font-serif);
+  font-size: max(9px, 7.4cqi);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  text-shadow:
+    0 0.3cqi 0.6cqi rgb(0 0 0 / 0.35),
+    0 1cqi 4cqi rgb(0 0 0 / 0.25);
+  text-wrap: balance;
+}
+
+.card-art__doc {
+  position: absolute;
+  inset: 38% 9% 15%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-art__doc img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.8cqi;
+  background: #fff;
+  box-shadow:
+    0 0.4cqi 1cqi rgb(0 0 0 / 0.25),
+    0 3cqi 8cqi rgb(0 0 0 / 0.35);
+  transform: rotate(-1.2deg);
+  user-select: none;
+}
+
+.card-art__emblem {
+  position: absolute;
+  inset: 40% 0 14%;
+  display: grid;
+  place-items: center;
+}
+
+.card-art__ring {
+  display: grid;
+  place-items: center;
+  width: 36cqi;
+  height: 36cqi;
+  border: 0.5cqi solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    0 0 0 4cqi rgb(255 255 255 / 0.07),
+    0 2cqi 6cqi rgb(0 0 0 / 0.18);
+}
+
+.card-art__ring svg {
+  width: 48%;
+  height: 48%;
+}
+
+.card-art__issuer {
+  position: absolute;
+  left: 8cqi;
+  right: 8cqi;
+  bottom: 6.5cqi;
+  overflow: hidden;
+  font-size: max(8px, 4.2cqi);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* Soft daylight falling across the canvas */
+.card-art__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.06) 28%, transparent 46%),
+    radial-gradient(80% 50% at 20% 0%, rgb(255 255 255 / 0.12), transparent 70%);
+}
+
+/* Same inset vignette as the reference cards */
+.card-art__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 18cqi 4.5cqi rgb(0 0 0 / 0.3),
+    inset 0 0 0 0.4cqi rgb(255 255 255 / 0.12);
+}
+
+/* Ornate gilded frame with a white mat, shown around a selected card. */
+.cert-card__frame {
+  position: absolute;
+  inset: -15%;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 1cqi;
+  transform: translateZ(-2px);
+  background: linear-gradient(135deg, #7d5a1c 0%, #e9cf86 14%, #a57b2c 30%, #f4e2a8 46%, #9b7431 62%, #e3c67c 80%, #6f4e15 100%);
+  box-shadow:
+    0 8cqi 18cqi rgb(31 24 14 / 0.38),
+    0 2cqi 4cqi rgb(31 24 14 / 0.2),
+    inset 0 0 0 0.5cqi rgb(60 40 10 / 0.65),
+    inset 0 0 0 1.6cqi rgb(255 240 200 / 0.3);
+}
+
+/* beaded moulding */
+.cert-card__frame::before {
+  content: '';
+  position: absolute;
+  inset: 2.4%;
+  border: 1.1cqi dotted rgb(90 60 15 / 0.55);
+  border-radius: 0.6cqi;
+}
+
+/* mat */
+.cert-card__frame::after {
+  content: '';
+  position: absolute;
+  inset: 5.2%;
+  border-radius: 0.4cqi;
+  background: #fbf9f4;
+  box-shadow:
+    inset 0 0 0 0.4cqi rgb(120 90 40 / 0.45),
+    inset 0 1.2cqi 4cqi rgb(0 0 0 / 0.22);
+}
+
+/* Hover tag */
+.cert-card__badge {
+  position: absolute;
+  will-change: opacity; /* fades on its own layer, the card layer is not redrawn */
+  top: -6cqi;
+  left: 50%;
+  z-index: 5;
+  width: 46cqi;
+  height: 13.5cqi;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brush-badge {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.brush-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brush-badge span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5cqi;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ---------- "Now passing" display: framed, clickable ---------- */
+
+.certs__display {
+  will-change: transform, opacity;
+  /* Large framed preview, tucked into the bottom-left corner (the track runs top-left → bottom-right, clear of it). */
+  --frame-w: min(clamp(240px, 21vw, 340px), calc((100vh - 150px) * 0.75));
+  position: absolute;
+  left: clamp(12px, 1.4vw, 24px);
+  bottom: clamp(16px, 3vh, 30px);
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.certs__display:focus-visible .certs__display-frame {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.certs__display-frame {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--frame-w);
+  aspect-ratio: 3 / 4;
+  padding: 7%;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #7d5a1c 0%, #e9cf86 14%, #a57b2c 30%, #f4e2a8 46%, #9b7431 62%, #e3c67c 80%, #6f4e15 100%);
+  box-shadow:
+    0 22px 48px rgb(31 24 14 / 0.32),
+    0 4px 10px rgb(31 24 14 / 0.16),
+    inset 0 0 0 2px rgb(60 40 10 / 0.6),
+    inset 0 0 0 5px rgb(255 240 200 / 0.3);
+  transform: rotate(-2deg);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+/* beaded moulding */
+.certs__display-frame::after {
+  content: '';
+  position: absolute;
+  inset: 2.6%;
+  border: 2px dotted rgb(90 60 15 / 0.5);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* mat */
+.certs__display-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4.8%;
+  background: #fbf9f4;
+  box-shadow:
+    inset 0 0 0 1px rgb(120 90 40 / 0.4),
+    inset 0 2px 8px rgb(0 0 0 / 0.22);
+}
+
+.certs__display:hover .certs__display-frame {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow:
+    0 32px 60px rgb(31 24 14 / 0.36),
+    0 6px 14px rgb(31 24 14 / 0.18),
+    inset 0 0 0 2px rgb(60 40 10 / 0.6),
+    inset 0 0 0 5px rgb(255 240 200 / 0.3);
+}
+
+.certs__display-art {
+  position: relative;
+  will-change: transform, opacity;
+  display: block;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.certs__display-text {
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 270px;
+  padding-bottom: 8px;
+}
+
+.certs__display-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.certs__display-label b {
+  color: var(--accent);
+}
+
+/* one tick per certificate: the count runs once, 01 → 10 */
+.certs__display-progress {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 6px;
+}
+
+.certs__display-progress i {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(31 42 36 / 0.14);
+  transition: background-color 0.3s;
+}
+
+.certs__display-progress i.is-done {
+  background: var(--accent);
+}
+
+.certs__display-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.18;
+  color: #1c1915;
+}
+
+.certs__display-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.certs__display-stat {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.certs__display-stat strong {
+  margin-right: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1c1915;
+}
+
+.certs__display-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 2px 8px 2px 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.certs__display:hover .certs__display-cta {
+  transform: translateX(3px);
+}
+
+/* ---------- Rotating highlights ---------- */
+
+.certs__slides {
+  position: absolute;
+  will-change: transform, opacity; /* own layer: letter animations do not repaint the page */
+  top: 84px;
+  right: clamp(20px, 3vw, 40px);
+  z-index: 30;
+  width: clamp(280px, 30vw, 440px);
+  min-height: 260px;
+  pointer-events: none;
+}
+
+.certs__slide {
+  will-change: transform, opacity;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  text-align: right;
+  visibility: hidden;
+}
+
+.certs__award {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: var(--brand);
+}
+
+.certs__award > span {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.laurel {
+  width: 22px;
+  height: 44px;
+  opacity: 0.55;
+}
+
+.certs__stats,
+.certs__issuers,
+.certs__chips {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certs__stats li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.certs__stats strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.certs__stats .certs__stat-small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* profile quote slide, styled like the reference testimonials */
+.certs__person {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 12px;
+}
+
+.certs__avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.certs__person-name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.certs__person-role {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.certs__quote {
+  margin: 16px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.certs__slide-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.certs__slide-title svg {
+  color: var(--brand);
+}
+
+.certs__issuers li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.certs__issuer-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.certs__issuer-name {
+  font-weight: 600;
+}
+
+.certs__issuer-cat {
+  min-width: 92px;
+  color: var(--muted);
+}
+
+.certs__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.certs__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  font-size: 13px;
+}
+
+.certs__chips svg {
+  color: var(--brand);
+}
+
+/* ---------- Detail panel (matches the reference product panel) ---------- */
+
+.certs__panel {
+  position: absolute;
+  z-index: 70;
+  top: 49%;
+  left: 50%;
+  width: min(90vw, 440px);
+  transform: translateX(-50%);
+}
+
+.certs__panel-inner {
+  max-height: 50vh;
+  max-height: 50svh;
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid rgb(229 229 229 / 0.6);
+  border-radius: 18px;
+  /* Near-opaque, so no backdrop blur: under a 95% white it was invisible but redrawn every scroll frame. */
+  background: rgb(255 255 255 / 0.98);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  scrollbar-width: none;
+}
+
+.certs__panel-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-detail__format {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cert-detail__title {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1c1915;
+}
+
+.cert-detail__issuer {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cert-detail__stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 12px;
+}
+
+.cert-detail__stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1c1915;
+}
+
+.cert-detail__stat-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cert-detail__desc {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cert-detail__group {
+  margin-top: 18px;
+}
+
+.cert-detail__label {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cert-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-detail__chips li {
+  padding: 6px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #1c1915;
+}
+
+.cert-detail__id {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cert-detail__id code {
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f3efe8;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.cert-detail__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.cert-detail__cta {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 2px 8px 2px 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow:
+    0 3px 12px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 1px 3px rgb(0 0 0 / 0.15);
+  transition: opacity 0.2s;
+}
+
+.cert-detail__cta:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.cert-detail__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px 2px 6px 2px;
+  color: #1c1915;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.cert-detail__download:hover {
+  border-color: rgb(28 25 21 / 0.3);
+  background: rgb(28 25 21 / 0.04);
+}
+
+/* A bar pinned to the top edge of the panel (over its 24px padding) while the details scroll beneath it. */
+.cert-detail__top {
+  position: sticky;
+  top: -24px;
+  z-index: 2;
+  margin: -24px -24px 6px;
+  padding: 18px 24px 10px;
+  background: linear-gradient(180deg, #fff 82%, rgb(255 255 255 / 0));
+}
+
+.cert-detail__back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 8px 15px 8px 11px;
+  border: 1px solid rgb(28 25 21 / 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1915;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgb(28 25 21 / 0.1);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.cert-detail__back:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.cert-detail__back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cert-detail__quote {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgb(28 25 21 / 0.12);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cert-detail__quote footer {
+  margin-top: 4px;
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* ---------- Full-screen viewer ---------- */
+
+/* Same backdrop, title size and button sizes as the Research slide viewer and repository pop-up. */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgb(17 22 19 / 0.97);
+  backdrop-filter: blur(8px);
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  color: #fff;
+}
+
+.viewer__heading {
+  min-width: 0;
+}
+
+.viewer__title {
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viewer__issuer {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.7;
+}
+
+.viewer__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.viewer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.viewer__btn:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.viewer__btn--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.viewer__figure {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 20px 28px;
+}
+
+.viewer__figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 1024px) {
+  /* Centred in the space below the 64px navbar, never tucked under it. */
+  .certs__panel {
+    top: calc(50% + 32px);
+    left: 50%;
+    width: 400px;
+    transform: translateY(-50%);
+  }
+
+  .certs__panel-inner {
+    max-height: calc(100vh - 104px);
+  }
+}
+
+/* Tablet & phone: the display becomes a compact, tappable bar along the bottom. */
+@media (max-width: 1023px) {
+  .certs__display {
+    --frame-w: 78px;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    /* Near-opaque, no backdrop blur: the bar sits over the moving cards, where a blur is redrawn every frame. */
+    background: rgb(252 250 245 / 0.97);
+    box-shadow: 0 12px 30px rgb(31 24 14 / 0.18);
+  }
+
+  .certs__display-frame,
+  .certs__display:hover .certs__display-frame {
+    padding: 6%;
+    transform: none;
+  }
+
+  .certs__display-frame::after {
+    display: none;
+  }
+
+  /* At thumbnail size, show just the certificate or icon. */
+  .certs__display .card-art__head,
+  .certs__display .card-art__issuer {
+    display: none;
+  }
+
+  .certs__display .card-art__doc {
+    inset: 10% 8%;
+  }
+
+  .certs__display .card-art__emblem {
+    inset: 0;
+  }
+
+  .certs__display-text {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    gap: 3px;
+    padding-bottom: 0;
+  }
+
+  .certs__display-label {
+    font-size: 10px;
+  }
+
+  .certs__display-progress {
+    margin: 1px 0 3px;
+  }
+
+  .certs__display-progress i {
+    flex: 1;
+    width: auto;
+  }
+
+  .certs__display-title {
+    overflow: hidden;
+    font-size: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .certs__display-meta {
+    font-size: 12px;
+  }
+
+  .certs__display-stat {
+    display: none;
+  }
+
+  .certs__display-cta {
+    margin-top: 2px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 767px) {
+  .certs__slides {
+    top: 72px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+
+  .certs__slide {
+    text-align: left;
+  }
+
+  .certs__award,
+  .certs__issuers li,
+  .certs__chips {
+    justify-content: flex-start;
+  }
+
+  .certs__person {
+    flex-direction: row;
+  }
+
+  .certs__quote {
+    font-size: 17px;
+  }
+
+  .certs__issuer-cat {
+    margin-left: auto;
+    min-width: 0;
+  }
+
+  .certs__slide-title {
+    font-size: 19px;
+  }
+
+  .certs__chips li {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .cert-detail__title {
+    font-size: 24px;
+  }
+
+  .viewer__btn span {
+    display: none;
+  }
+
+  .viewer__btn {
+    width: 44px;
+    padding: 0;
+  }
+
+  /* Side panels condensed so each fits above the card track, even on a 375×667 screen. */
+  .certs__award {
+    gap: 8px;
+  }
+
+  .certs__award > span {
+    font-size: 12px;
+  }
+
+  .laurel {
+    width: 16px;
+    height: 32px;
+  }
+
+  /* Learning record: the three counts as tiles in one row, the credits as rows beneath. */
+  .certs__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 12px;
+    margin-top: 10px;
+  }
+
+  .certs__stats li {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 6px 0;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .certs__stats strong {
+    font-size: 18px;
+  }
+
+  .certs__stats li:nth-child(n + 4) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  /* Certificates on file: three columns, the figure under each name. */
+  .certs__issuers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 12px;
+    margin-top: 10px;
+  }
+
+  .certs__issuers li {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    align-items: center;
+    column-gap: 6px;
+    padding: 6px 0;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .certs__issuer-name,
+  .certs__issuer-cat {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .certs__issuer-cat {
+    grid-column: 2;
+    margin-left: 0;
+    font-size: 11px;
+  }
+
+  .certs__avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .certs__quote {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .certs__slide-title {
+    font-size: 17px;
+  }
+
+  .certs__chips {
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .certs__chips li {
+    gap: 4px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .certs__chips svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Very narrow phones (e.g. a folded Galaxy Fold): no room above the track, so the optional side
+   panels are left out (their figures also appear under the heading). */
+@media (max-width: 320px) {
+  .certs__slides {
+    display: none;
+  }
+}
+
+/* Phone held sideways: very little height. One-line heading, no lead text or side panels,
+   and the details open beside the card (layout.ts treats this as a wide screen). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .certs__eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .certs__heading h2 {
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+  }
+
+  .certs__line {
+    display: inline;
+  }
+
+  .certs__line--italic {
+    margin-left: 0.25em;
+  }
+
+  .certs__lead,
+  .certs__meta,
+  .certs__slides {
+    display: none;
+  }
+
+  .certs__ctas {
+    margin-top: 10px;
+  }
+
+  .certs__display {
+    --frame-w: 54px;
+    max-width: 420px;
+    padding: 8px 14px 8px 8px;
+  }
+
+  .certs__panel {
+    top: calc(50% + 32px);
+    left: 50%;
+    width: min(400px, 46vw);
+    transform: translateY(-50%);
+  }
+
+  .certs__panel-inner {
+    max-height: calc(100svh - 84px);
+  }
+}
+
+/* Tablets and phones: full 44 px tap targets for the viewer buttons, as in the Research viewers. */
+@media (max-width: 1023px) {
+  .viewer__btn {
+    height: 44px;
+  }
+
+  .viewer__btn--icon {
+    width: 44px;
+  }
+}

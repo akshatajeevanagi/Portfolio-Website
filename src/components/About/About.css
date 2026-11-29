@@ -1,0 +1,302 @@
+.about {
+  position: relative;
+  padding: clamp(80px, 12vw, 140px) 20px;
+  background: linear-gradient(180deg, var(--paper-deep) 0%, var(--paper) 22%);
+}
+
+.about__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.about__intro {
+  display: grid;
+  gap: 32px;
+  align-items: end;
+}
+
+.about__intro .section-title {
+  margin-top: 14px;
+  max-width: 12em;
+}
+
+.about__quote {
+  margin: 0;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 4px 18px 18px 4px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.about__quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.about__quote footer {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about__grid {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.about__card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: #fcfaf5;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 10px 30px rgb(31 42 36 / 0.05);
+}
+
+.about__card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.about__card h3 svg {
+  color: var(--brand);
+}
+
+/* Education timeline */
+.timeline {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding-bottom: 22px;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  margin-top: 6px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: #fcfaf5;
+}
+
+.timeline__item:first-child .timeline__dot {
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgb(47 93 70 / 0.15);
+}
+
+.timeline__title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.timeline__school {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.timeline__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.score {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(47 93 70 / 0.1);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Clinical postings */
+.about__group {
+  margin-top: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-grid--wide {
+  grid-template-columns: 1fr;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.unit--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.unit--row svg {
+  flex-shrink: 0;
+  color: var(--blush);
+}
+
+.unit__code {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--brand);
+}
+
+.unit__name {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* Skills */
+.skills {
+  display: grid;
+  gap: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.skills li:first-child {
+  border-top: 0;
+}
+
+.skills__num {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--blush);
+}
+
+/* Languages */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.langs__level {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(236 138 163 / 0.16);
+  color: #b4566f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .about__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about__intro {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+  }
+
+  .about__grid {
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+
+  /* Education, postings and skills share the first row; languages runs full width beneath. */
+  .about__card--languages {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .unit-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The narrowest phones (320 px): long single words ("Catheterization") cannot sit two to a row, so the
+   specialty postings stack, and the cards give a little padding back to their content. */
+@media (max-width: 359px) {
+  .about__card {
+    padding: 22px 20px;
+  }
+
+  .unit-grid--wide {
+    grid-template-columns: 1fr;
+  }
+}
